@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Partitioning Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="modalOverlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Allocation Failed</h3>
+            <p id="modalMsg"></p>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <div class="layout">
+        <div class="panel">
+            <div class="mode-toggle">
+                <button id="fixedBtn" class="mode-btn active" onclick="setMode('fixed')">Static</button>
+                <button id="varBtn" class="mode-btn" onclick="setMode('variable')">Variable</button>
+            </div>
+
+            <div class="form-group">
+                <label>Algorithm</label>
+                <select id="algo">
+                    <option value="first">First Fit</option>
+                    <option value="best">Best Fit</option>
+                    <option value="worst">Worst Fit</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Process Size (KB)</label>
+                <input type="number" id="pSize" value="150" min="1">
+            </div>
+
+            <button class="main-btn" onclick="allocate()">Allocate Process</button>
+            <button class="reset-btn" onclick="reset()">Clear Memory</button>
+
+            <div class="stats">
+                <div class="stat-line">
+                    <span>Internal Frag:</span> 
+                    <span id="intFrag" class="val-red">0 KB</span>
+                </div>
+                <div class="stat-line">
+                    <span>External Frag:</span> 
+                    <span id="extFrag" class="val-yellow">0 KB</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="display-area">
+            <div class="mem-container">
+                <h2 id="displayTitle">Static Partitioning</h2>
+                <div id="track" class="mem-track"></div>
+                
+                <div class="legend">
+                    <div class="item"><div class="box blue"></div> Process</div>
+                    <div class="item"><div class="box red"></div> Internal Frag</div>
+                    <div class="item"><div class="box dashed"></div> Free Hole</div>
+                </div>
+            </div>
+
+            <div id="terminal" class="terminal">
+                <div class="term-line system">System initialized. Ready for allocation...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
